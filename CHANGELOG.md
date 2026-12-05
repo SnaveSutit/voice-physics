@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 *Все заметные изменения проекта описываются в этом файле. Каждая версия описана сначала на английском, затем на русском.*
 
+## [Unreleased]
+
+### English
+
+#### Added
+- **Shorter reach for the distance curve.** The curve can now end earlier than the edge of the voice range, so voices fade out sooner and stay quiet (or silent) beyond that point. It is in the curve section of the config, on the server profile too; players without the addon get it with `/vcd effects curve on`.
+
+### Русский
+
+#### Добавлено
+- **Более короткая дальность кривой громкости.** Кривая может заканчиваться раньше края дальности голоса: голоса затихают быстрее и дальше этой точки остаются тихими (или беззвучными). Настройка в разделе кривой в конфиге, в том числе в профиле сервера; игрокам без аддона она доступна через `/vcd effects curve on`.
+
 ## [2.12.7] - 2026-11-27
 
 ### English

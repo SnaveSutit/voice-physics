@@ -320,6 +320,7 @@ Everything here can also be set in game. Every key in the files has a comment in
 | `distance_model` | `linear` / `realistic_inverse` / `exponential` | `linear` | Shape of the curve |
 | `attenuation_factor` | 0 – 1 | 1.0 | How fast voices fade |
 | `openal_reference_ratio` | 0.05 – 1 | 0.5 | Share of the range heard at full volume |
+| `reach_ratio` | 0.1 – 1 | 1.0 | Share of the range where the curve ends; past it voices stay at the edge volume (0.5: the whole fade fits in the first half) |
 | `min_volume_fraction` | 0 – 0.5 | 0.0 | Volume at the edge of the range |
 | `whisper_multiplier` | 0.5 – 2 | 1.0 | How fast whispers fade, relative to voices |
 | `occlusion_enabled` | true / false | true | Walls muffle voices |
@@ -379,7 +380,7 @@ Everything here can also be set in game. Every key in the files has a comment in
 | `profile_mode` | `off` / `suggest` / `enforce` | `off` | Players keep their settings / get a button to apply the profile / use it while on the server |
 | `profile_locked` | `all`, `none`, or any of `curve,walls,materials,effects` | `all` | With `enforce`: what players cannot change; `walls` brings `materials` along |
 | `profile_preset` | `vanilla` / `realistic` / `clear` / `stealth` / `custom` | `custom` | The server's sound; `custom` uses the `profile.*` keys |
-| `profile.distance_model`, `.attenuation_factor`, `.openal_reference_ratio`, `.min_volume_fraction`, `.whisper_multiplier` | as in the client file | client defaults | The custom curve |
+| `profile.distance_model`, `.attenuation_factor`, `.openal_reference_ratio`, `.reach_ratio`, `.min_volume_fraction`, `.whisper_multiplier` | as in the client file | client defaults | The custom curve |
 | `profile.reverb_enabled`, `.reverb_strength`, `.underwater_enabled`, `.underwater_strength`, `.weather_enabled`, `.weather_strength`, `.doppler_enabled`, `.doppler_strength`, `.directivity_enabled`, `.directivity_strength`, `.wind_enabled`, `.wind_strength`, `.diffraction_enabled`, `.place_tuning` | as in the client file | client defaults | Effects; always part of the profile, whatever the preset |
 | `allow_monitor` | true / false | true | `false`: no monitor, radar or nearby players in the HUD |
 | `zone_notices` | true / false | true | A zone's name above the hotbar on entering and leaving, for every player |

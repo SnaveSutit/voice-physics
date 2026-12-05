@@ -319,6 +319,7 @@
 | `distance_model` | `linear` / `realistic_inverse` / `exponential` | `linear` | Форма кривой |
 | `attenuation_factor` | 0 – 1 | 1.0 | Как быстро тихнут голоса |
 | `openal_reference_ratio` | 0.05 – 1 | 0.5 | Доля дальности с полной громкостью |
+| `reach_ratio` | 0.1 – 1 | 1.0 | Доля дальности, где кривая заканчивается; дальше голос остаётся на громкости края (0.5: весь спад укладывается в первую половину) |
 | `min_volume_fraction` | 0 – 0.5 | 0.0 | Громкость на краю дальности |
 | `whisper_multiplier` | 0.5 – 2 | 1.0 | Как быстро тихнет шёпот относительно голоса |
 | `occlusion_enabled` | true / false | true | Стены глушат голоса |
@@ -378,7 +379,7 @@
 | `profile_mode` | `off` / `suggest` / `enforce` | `off` | Свои настройки / кнопка «применить профиль» / профиль действует, пока игрок на сервере |
 | `profile_locked` | `all`, `none` или любые из `curve,walls,materials,effects` | `all` | При `enforce`: что игроки не могут менять; `walls` закрепляет и `materials` |
 | `profile_preset` | `vanilla` / `realistic` / `clear` / `stealth` / `custom` | `custom` | Звук сервера; `custom` берёт ключи `profile.*` |
-| `profile.distance_model`, `.attenuation_factor`, `.openal_reference_ratio`, `.min_volume_fraction`, `.whisper_multiplier` | как в файле клиента | как у клиента | Своя кривая |
+| `profile.distance_model`, `.attenuation_factor`, `.openal_reference_ratio`, `.reach_ratio`, `.min_volume_fraction`, `.whisper_multiplier` | как в файле клиента | как у клиента | Своя кривая |
 | `profile.reverb_enabled`, `.reverb_strength`, `.underwater_enabled`, `.underwater_strength`, `.weather_enabled`, `.weather_strength`, `.doppler_enabled`, `.doppler_strength`, `.directivity_enabled`, `.directivity_strength`, `.wind_enabled`, `.wind_strength`, `.diffraction_enabled`, `.place_tuning` | как в файле клиента | как у клиента | Эффекты; входят в профиль при любом пресете |
 | `allow_monitor` | true / false | true | `false`: нет монитора, радара и игроков рядом в HUD |
 | `zone_notices` | true / false | true | Название зоны над хотбаром при входе и выходе, у всех игроков |
