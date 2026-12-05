@@ -597,6 +597,8 @@
   "gui.vc-audio-distance.preset.high_audibility.tooltip": "Everyone stays understandable: full volume up to about 24 blocks,\ngentle fade, 25% at the edge, walls off. Good for events.",
   "gui.vc-audio-distance.preset.realistic": "Realistic",
   "gui.vc-audio-distance.preset.realistic.tooltip": "Like sound in real life: full volume up to about 12 blocks,\nthen a natural fade with a quiet edge. Walls muffle voices.",
+  "gui.vc-audio-distance.reach": "Curve ends at: %s bl.",
+  "gui.vc-audio-distance.reach.tooltip": "The fade is squeezed to end at this distance,\nbeyond it voices stay at the edge volume. Simple Voice Chat uses the whole range.",
   "gui.vc-audio-distance.reference": "Full volume to: %s bl.",
   "gui.vc-audio-distance.reference.tooltip": "Up to this distance voices play at full volume,\nthen they start to fade. Simple Voice Chat uses half the range.",
   "gui.vc-audio-distance.reset.distance.tooltip": "Back to Simple Voice Chat's own curve: full volume up to half the range, then a straight fade.",

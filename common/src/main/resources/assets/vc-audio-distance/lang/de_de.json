@@ -597,6 +597,8 @@
   "gui.vc-audio-distance.preset.high_audibility.tooltip": "Alle bleiben verständlich: volle Lautstärke bis etwa 24 Blöcke,\nsanfter Abfall, 25 % am Rand, Wände aus. Gut für Events.",
   "gui.vc-audio-distance.preset.realistic": "Realistisch",
   "gui.vc-audio-distance.preset.realistic.tooltip": "Wie Schall im echten Leben: volle Lautstärke bis etwa 12 Blöcke,\ndann natürlich leiser mit leisem Rand. Wände dämpfen Stimmen.",
+  "gui.vc-audio-distance.reach": "Kurve endet bei: %s Bl.",
+  "gui.vc-audio-distance.reach.tooltip": "Der Abfall endet bei dieser Entfernung,\ndahinter bleiben Stimmen auf der Lautstärke des Randes. Simple Voice Chat nutzt die ganze Reichweite.",
   "gui.vc-audio-distance.reference": "Volle Lautstärke bis: %s Bl.",
   "gui.vc-audio-distance.reference.tooltip": "Bis zu dieser Entfernung klingen Stimmen in voller Lautstärke,\ndann werden sie leiser. Simple Voice Chat nutzt die halbe Reichweite.",
   "gui.vc-audio-distance.reset.distance.tooltip": "Zurück zur Kurve von Simple Voice Chat: volle Lautstärke bis zur halben Reichweite, dann gleichmäßig leiser.",

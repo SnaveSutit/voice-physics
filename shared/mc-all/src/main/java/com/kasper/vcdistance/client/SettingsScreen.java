@@ -556,7 +556,11 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
         tuning.add(withTip(new RangeSlider(left, 0, colW, 20,
                 DistanceConfig.REFERENCE_MIN, DistanceConfig.REFERENCE_MAX, 0.01,
                 () -> shown().getOpenalReferenceRatio(), config::setOpenalReferenceRatio,
-                v -> tr("reference", blocks(v * AudioDistancePlugin.getServerMaxDistance()))), "reference.tooltip"));
+                v -> tr("reference", blocks(v * shown().getReachRatio() * AudioDistancePlugin.getServerMaxDistance()))), "reference.tooltip"));
+        tuning.add(withTip(new RangeSlider(left, 0, colW, 20,
+                DistanceConfig.REACH_MIN, DistanceConfig.REACH_MAX, 0.01,
+                () -> shown().getReachRatio(), config::setReachRatio,
+                v -> tr("reach", blocks(v * AudioDistancePlugin.getServerMaxDistance()))), "reach.tooltip"));
         int tuningRows = flowRows(tuning, 3);
 
         // The graph gives way first, so its sliders stay on screen; only below a readable minimum does the tab scroll

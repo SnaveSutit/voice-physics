@@ -597,6 +597,8 @@
   "gui.vc-audio-distance.preset.high_audibility.tooltip": "人人都听得清：约 24 格内满音量，\n缓慢减弱，边缘 25%，墙壁关闭。适合活动。",
   "gui.vc-audio-distance.preset.realistic": "真实",
   "gui.vc-audio-distance.preset.realistic.tooltip": "像现实中的声音：约 12 格内满音量，\n之后自然减弱，边缘仍能隐约听到。墙壁会闷住语音。",
+  "gui.vc-audio-distance.reach": "曲线结束于：%s 格",
+  "gui.vc-audio-distance.reach.tooltip": "衰减在此距离结束，\n超过后语音保持边缘音量。Simple Voice Chat 使用整个范围。",
   "gui.vc-audio-distance.reference": "全音量距离：%s 格",
   "gui.vc-audio-distance.reference.tooltip": "在这个距离内语音保持全音量，\n之后开始减弱。Simple Voice Chat 使用范围的一半。",
   "gui.vc-audio-distance.reset.distance.tooltip": "恢复 Simple Voice Chat 自带的曲线：半程以内满音量，之后匀速减弱。",

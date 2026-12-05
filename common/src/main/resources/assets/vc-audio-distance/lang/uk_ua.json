@@ -597,6 +597,8 @@
   "gui.vc-audio-distance.preset.high_audibility.tooltip": "Усіх добре чути: повна гучність приблизно до 24 блоків,\nм'який спад, 25% на краю, стіни вимкнені. Для івентів.",
   "gui.vc-audio-distance.preset.realistic": "Реалізм",
   "gui.vc-audio-distance.preset.realistic.tooltip": "Як звук у житті: повна гучність приблизно до 12 блоків,\nдалі природний спад із тихим краєм. Стіни глушать голос.",
+  "gui.vc-audio-distance.reach": "Крива до: %s бл.",
+  "gui.vc-audio-distance.reach.tooltip": "Спад закінчується на цій відстані,\nдалі голоси лишаються на гучності краю. У Simple Voice Chat – весь радіус.",
   "gui.vc-audio-distance.reference": "Зона 100%%: до %s бл.",
   "gui.vc-audio-distance.reference.tooltip": "До цієї відстані голоси звучать на повну гучність,\nдалі починається спад. У Simple Voice Chat – половина радіуса.",
   "gui.vc-audio-distance.reset.distance.tooltip": "Повернути криву Simple Voice Chat: повна гучність до половини відстані, далі рівний спад.",

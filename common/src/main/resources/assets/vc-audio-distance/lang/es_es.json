@@ -597,6 +597,8 @@
   "gui.vc-audio-distance.preset.high_audibility.tooltip": "Todos se entienden: volumen completo hasta unos 24 bloques,\nbajada suave, 25 % en el borde, sin paredes. Ideal para eventos.",
   "gui.vc-audio-distance.preset.realistic": "Realista",
   "gui.vc-audio-distance.preset.realistic.tooltip": "Como el sonido en la vida real: volumen completo hasta unos 12 bloques,\nluego una bajada natural con un borde suave. Las paredes amortiguan.",
+  "gui.vc-audio-distance.reach": "La curva acaba en: %s bl.",
+  "gui.vc-audio-distance.reach.tooltip": "La caída termina a esta distancia;\nmás allá las voces se quedan al volumen del borde. Simple Voice Chat usa todo el alcance.",
   "gui.vc-audio-distance.reference": "Volumen completo hasta: %s bl.",
   "gui.vc-audio-distance.reference.tooltip": "Hasta esta distancia las voces suenan a volumen completo,\nluego empiezan a bajar. Simple Voice Chat usa la mitad del alcance.",
   "gui.vc-audio-distance.reset.distance.tooltip": "Volver a la curva de Simple Voice Chat: volumen completo hasta la mitad del alcance y luego una bajada recta.",
