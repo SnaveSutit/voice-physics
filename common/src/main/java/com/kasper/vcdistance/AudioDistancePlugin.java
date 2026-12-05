@@ -544,7 +544,7 @@ public class AudioDistancePlugin implements VoicechatPlugin {
         DistanceConfig c = config();
         double rolloff = effectiveRolloff(c, whispering);
         return AudioPhysics.calculateGain(distance / maxDistance, c.getModel(), rolloff,
-                c.getMinVolumeFraction(), c.getOpenalReferenceRatio());
+                c.getMinVolumeFraction(), c.getOpenalReferenceRatio(), c.getReachRatio());
     }
 
     public static double effectiveRolloff(boolean whispering) {
@@ -620,7 +620,7 @@ public class AudioDistancePlugin implements VoicechatPlugin {
             // After placeVoice the source sits as far away as the way round a wall
             double distance = sourceDistance(source);
             double curve = AudioPhysics.calculateGain(distance / range, c.getModel(),
-                    effectiveRolloff(c, whispering), c.getMinVolumeFraction(), c.getOpenalReferenceRatio());
+                    effectiveRolloff(c, whispering), c.getMinVolumeFraction(), c.getOpenalReferenceRatio(), c.getReachRatio());
 
             float volume = AL11.alGetSourcef(source, AL11.AL_GAIN);
             AL11.alSourcef(source, AL11.AL_ROLLOFF_FACTOR, 0.0F);

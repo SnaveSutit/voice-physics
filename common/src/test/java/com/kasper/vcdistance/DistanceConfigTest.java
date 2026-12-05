@@ -61,6 +61,7 @@ public class DistanceConfigTest {
         a.setMinVolumeFraction(0.12);
         a.setOpenalReferenceRatio(0.33);
         a.setWhisperMultiplier(1.7);
+        a.setReachRatio(0.4);
         a.setOcclusionEnabled(false);
         a.setOcclusionStrength(0.81);
         a.setWallLoudnessEnabled(false);
@@ -79,6 +80,7 @@ public class DistanceConfigTest {
         assertEquals(0.12, b.getMinVolumeFraction(), 1e-4);
         assertEquals(0.33, b.getOpenalReferenceRatio(), 1e-4);
         assertEquals(1.7, b.getWhisperMultiplier(), 1e-4);
+        assertEquals(0.4, b.getReachRatio(), 1e-4);
         assertFalse(b.isOcclusionEnabled());
         assertEquals(0.81, b.getOcclusionStrength(), 1e-4);
         assertFalse(b.isWallLoudnessEnabled());
@@ -101,6 +103,7 @@ public class DistanceConfigTest {
                 "min_volume_fraction=0.9",
                 "openal_reference_ratio=-3",
                 "whisper_multiplier=NaN",
+                "reach_ratio=NaN",
                 "occlusion_enabled=maybe",
                 "occlusion_strength=7",
                 "material.wool=99"));
@@ -111,6 +114,7 @@ public class DistanceConfigTest {
         assertEquals(DistanceConfig.MIN_VOLUME_MAX, c.getMinVolumeFraction(), 1e-9);
         assertEquals(DistanceConfig.REFERENCE_MIN, c.getOpenalReferenceRatio(), 1e-9);
         assertEquals(DistanceConfig.DEFAULT_WHISPER_MULTIPLIER, c.getWhisperMultiplier(), 1e-9);
+        assertEquals(DistanceConfig.DEFAULT_REACH_RATIO, c.getReachRatio(), 1e-9);
         assertEquals(DistanceConfig.DEFAULT_OCCLUSION_ENABLED, c.isOcclusionEnabled());
         assertEquals(DistanceConfig.STRENGTH_MAX, c.getOcclusionStrength(), 1e-9);
         assertEquals(AcousticMaterial.MAX_WEIGHT, c.getMaterialWeight(AcousticMaterial.WOOL), 1e-9);
@@ -241,7 +245,7 @@ public class DistanceConfigTest {
         c.setMaterialWeight(AcousticMaterial.WOOL, 2.5);
         c.save();
         String text = Files.readString(file);
-        String[] keys = {"config_version=", "distance_model=", "attenuation_factor=", "openal_reference_ratio=",
+        String[] keys = {"config_version=", "distance_model=", "attenuation_factor=", "openal_reference_ratio=", "reach_ratio=",
                 "min_volume_fraction=", "whisper_multiplier=", "occlusion_enabled=", "occlusion_strength=",
                 "wall_loudness_enabled=", "material.stone=", "material.liquid=", "reverb_enabled=", "reverb_strength=", "underwater_enabled=",
                 "weather_enabled=", "diffraction_enabled=", "wind_enabled=", "wind_strength=", "hud_mode=", "hud_corner=", "welcome_shown="};
@@ -283,6 +287,7 @@ public class DistanceConfigTest {
         DistanceConfig c = new DistanceConfig(dir.resolve("vc.properties"));
         c.setAttenuationFactor(5);
         c.setWhisperMultiplier(0);
+        c.setReachRatio(0);
         c.setOcclusionStrength(-1);
         c.setDirectivityStrength(9);
         assertEquals(Directivity.STRENGTH_MAX, c.getDirectivityStrength());
@@ -294,6 +299,7 @@ public class DistanceConfigTest {
         assertEquals(DistanceConfig.EFFECT_STRENGTH_MIN, c.getWindStrength());
         assertEquals(DistanceConfig.ROLLOFF_MAX, c.getAttenuationFactor());
         assertEquals(DistanceConfig.WHISPER_MIN, c.getWhisperMultiplier());
+        assertEquals(DistanceConfig.REACH_MIN, c.getReachRatio());
         assertEquals(DistanceConfig.STRENGTH_MIN, c.getOcclusionStrength());
     }
     @Test

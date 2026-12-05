@@ -85,7 +85,7 @@ public final class ServerEffects {
         }
         DistanceConfig p = s.profile();
         double want = AudioPhysics.calculateGain(distance / range, p.getModel(),
-                AudioDistancePlugin.effectiveRolloff(p, whispering), p.getMinVolumeFraction(), p.getOpenalReferenceRatio());
+                AudioDistancePlugin.effectiveRolloff(p, whispering), p.getMinVolumeFraction(), p.getOpenalReferenceRatio(), p.getReachRatio());
         double svc = svcGain(distance, range);
         if (svc <= 0.0 || want >= svc) {
             return 0.0;

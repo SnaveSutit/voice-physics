@@ -1796,7 +1796,7 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
     private void playPreviewStep() {
         DistanceConfig shown = shown();
         double gain = AudioPhysics.calculateGain(PREVIEW_STEPS[previewStep], shown.getModel(),
-                shown.getAttenuationFactor(), shown.getMinVolumeFraction(), shown.getOpenalReferenceRatio());
+                shown.getAttenuationFactor(), shown.getMinVolumeFraction(), shown.getOpenalReferenceRatio(), shown.getReachRatio());
         if (gain > 0.005) {
             try {
                 playPreview((float) gain);
@@ -1987,13 +1987,14 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
         double rolloff = shown.getAttenuationFactor();
         double floor = shown.getMinVolumeFraction();
         double ref = shown.getOpenalReferenceRatio();
+        double reach = shown.getReachRatio();
 
         // Header: plain-language summary + legend. Every curve ends at the edge volume, so the
         // summary names the loudness halfway through the fade, where the curves differ.
         double middle = ref + (1.0 - ref) / 2.0;
         Component summary = rolloff <= 0.001
                 ? tr("summary.flat", blocks(maxDist))
-                : tr("summary.curve", blocks(ref * maxDist), pct(AudioPhysics.calculateGain(middle, model, rolloff, floor, ref)), blocks(middle * maxDist));
+                : tr("summary.curve", blocks(ref * reach * maxDist), pct(AudioPhysics.calculateGain(middle * reach, model, rolloff, floor, ref, reach)), blocks(middle * reach * maxDist));
         Component voice = tr("legend.voice");
         Component whisper = tr("legend.whisper");
         int legendW = c.width(voice) + c.width(whisper) + 36;
@@ -2033,7 +2034,7 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
             }
         }
         // Full-volume zone: shaded, with its edge marked
-        int refX = px1 + (int) Math.round(ref * pw);
+        int refX = px1 + (int) Math.round(ref * reach * pw);
         c.fill(px1, py1, refX, py2, Palette.ACCENT_ZONE);
         if (ref > 0.0 && refX < px2) {
             c.dashedVLine(refX, py1, py2, 2, Palette.withAlpha(Palette.ACCENT, 0x70));
@@ -2043,7 +2044,7 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
         // Voice curve: filled area + line
         int prevY = -1;
         for (int i = 0; i <= pw; i++) {
-            double g = AudioPhysics.calculateGain((double) i / pw, model, rolloff, floor, ref);
+            double g = AudioPhysics.calculateGain((double) i / pw, model, rolloff, floor, ref, reach);
             int y = py2 - (int) Math.round(g * ph);
             int x = px1 + i;
             if (i < pw) {
@@ -2061,7 +2062,7 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
         prevY = -1;
         int run = 0;
         for (int i = 0; i <= whisperEnd; i++) {
-            double g = AudioPhysics.calculateGain((double) i / whisperEnd, model, whisperRolloff, floor, ref);
+            double g = AudioPhysics.calculateGain((double) i / whisperEnd, model, whisperRolloff, floor, ref, reach);
             int y = py2 - (int) Math.round(g * ph);
             int x = px1 + i;
             int from = prevY < 0 ? y : prevY;
@@ -2082,7 +2083,7 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
         // Walk-away preview: where the voice is now
         if (previewStep >= 0) {
             double f = PREVIEW_STEPS[previewStep];
-            double g = AudioPhysics.calculateGain(f, model, rolloff, floor, ref);
+            double g = AudioPhysics.calculateGain(f, model, rolloff, floor, ref, reach);
             int sx = px1 + (int) Math.round(f * pw);
             int sy = py2 - (int) Math.round(g * ph);
             c.vLine(sx, py1, py2, Palette.withAlpha(Palette.ACCENT, 0xA0));
@@ -2147,7 +2148,7 @@ public abstract class SettingsScreen extends com.kasper.vcdistance.compat.BaseSc
                     hoverX, hoverY - 17 >= y1 + 2 ? hoverY - 17 : hoverY + 5);
         } else if (mouseX >= px1 && mouseX <= px2 && mouseY >= py1 && mouseY <= py2) {
             double f = (double) (mouseX - px1) / pw;
-            double g = AudioPhysics.calculateGain(f, model, rolloff, floor, ref);
+            double g = AudioPhysics.calculateGain(f, model, rolloff, floor, ref, reach);
             int gy = py2 - (int) Math.round(g * ph);
             c.vLine(mouseX, py1, py2, 0x66FFFFFF);
             c.fill(mouseX - 1, gy - 1, mouseX + 2, gy + 2, 0xFFFFFFFF);

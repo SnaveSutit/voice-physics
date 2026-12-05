@@ -61,9 +61,9 @@ public class VoiceGainTest {
     @DisplayName("Default curve: full volume to half the range, then a fade to silence at the edge")
     void defaultCurveFades() {
         DistanceConfig d = new DistanceConfig();
-        double near = AudioPhysics.calculateGain(0.4, d.getModel(), d.getAttenuationFactor(), d.getMinVolumeFraction(), d.getOpenalReferenceRatio());
-        double mid = AudioPhysics.calculateGain(0.75, d.getModel(), d.getAttenuationFactor(), d.getMinVolumeFraction(), d.getOpenalReferenceRatio());
-        double edge = AudioPhysics.calculateGain(1.0, d.getModel(), d.getAttenuationFactor(), d.getMinVolumeFraction(), d.getOpenalReferenceRatio());
+        double near = AudioPhysics.calculateGain(0.4, d.getModel(), d.getAttenuationFactor(), d.getMinVolumeFraction(), d.getOpenalReferenceRatio(), 1.0);
+        double mid = AudioPhysics.calculateGain(0.75, d.getModel(), d.getAttenuationFactor(), d.getMinVolumeFraction(), d.getOpenalReferenceRatio(), 1.0);
+        double edge = AudioPhysics.calculateGain(1.0, d.getModel(), d.getAttenuationFactor(), d.getMinVolumeFraction(), d.getOpenalReferenceRatio(), 1.0);
         assertEquals(1.0, near, 1e-6);
         assertTrue(mid > 0.2 && mid < 0.8, "half way through the fade: " + mid);
         assertEquals(0.0, edge, 1e-6);

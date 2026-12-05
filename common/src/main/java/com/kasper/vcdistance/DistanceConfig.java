@@ -32,6 +32,8 @@ public final class DistanceConfig {
     public static final double MIN_VOLUME_MAX = 0.5;
     public static final double REFERENCE_MIN = 0.05;
     public static final double REFERENCE_MAX = 1.0;
+    public static final double REACH_MIN = 0.1;
+    public static final double REACH_MAX = 1.0;
     public static final double WHISPER_MIN = 0.5;
     public static final double WHISPER_MAX = 2.0;
     public static final double STRENGTH_MIN = 0.0;
@@ -47,6 +49,7 @@ public final class DistanceConfig {
     public static final double DEFAULT_ATTENUATION_FACTOR = 1.0;
     public static final double DEFAULT_MIN_VOLUME_FRACTION = 0.0;
     public static final double DEFAULT_OPENAL_REFERENCE_RATIO = 0.5;
+    public static final double DEFAULT_REACH_RATIO = 1.0;
     public static final double DEFAULT_WHISPER_MULTIPLIER = 1.0;
     public static final boolean DEFAULT_OCCLUSION_ENABLED = true;
     public static final double DEFAULT_OCCLUSION_STRENGTH = 0.60;
@@ -79,6 +82,7 @@ public final class DistanceConfig {
     private volatile double attenuationFactor = DEFAULT_ATTENUATION_FACTOR;
     private volatile double minVolumeFraction = DEFAULT_MIN_VOLUME_FRACTION;
     private volatile double openalReferenceRatio = DEFAULT_OPENAL_REFERENCE_RATIO;
+    private volatile double reachRatio = DEFAULT_REACH_RATIO;
     private volatile double whisperMultiplier = DEFAULT_WHISPER_MULTIPLIER;
     private volatile boolean occlusionEnabled = DEFAULT_OCCLUSION_ENABLED;
     private volatile double occlusionStrength = DEFAULT_OCCLUSION_STRENGTH;
@@ -177,6 +181,16 @@ public final class DistanceConfig {
 
     public void setOpenalReferenceRatio(double value) {
         openalReferenceRatio = clamp(value, REFERENCE_MIN, REFERENCE_MAX);
+        changed();
+    }
+
+    /** Share of the hearing range where the curve ends; the voice stays at the edge volume past it. */
+    public double getReachRatio() {
+        return reachRatio;
+    }
+
+    public void setReachRatio(double value) {
+        reachRatio = clamp(value, REACH_MIN, REACH_MAX);
         changed();
     }
 
@@ -603,6 +617,7 @@ public final class DistanceConfig {
         attenuationFactor = DEFAULT_ATTENUATION_FACTOR;
         minVolumeFraction = DEFAULT_MIN_VOLUME_FRACTION;
         openalReferenceRatio = DEFAULT_OPENAL_REFERENCE_RATIO;
+        reachRatio = DEFAULT_REACH_RATIO;
         whisperMultiplier = DEFAULT_WHISPER_MULTIPLIER;
         occlusionEnabled = DEFAULT_OCCLUSION_ENABLED;
         occlusionStrength = DEFAULT_OCCLUSION_STRENGTH;
@@ -633,6 +648,7 @@ public final class DistanceConfig {
                 attenuationFactor = DEFAULT_ATTENUATION_FACTOR;
                 minVolumeFraction = DEFAULT_MIN_VOLUME_FRACTION;
                 openalReferenceRatio = DEFAULT_OPENAL_REFERENCE_RATIO;
+                reachRatio = DEFAULT_REACH_RATIO;
                 whisperMultiplier = DEFAULT_WHISPER_MULTIPLIER;
                 presetId = "";
                 presetRange = 0.0;
@@ -690,6 +706,7 @@ public final class DistanceConfig {
         attenuationFactor = other.attenuationFactor;
         minVolumeFraction = other.minVolumeFraction;
         openalReferenceRatio = other.openalReferenceRatio;
+        reachRatio = other.reachRatio;
         whisperMultiplier = other.whisperMultiplier;
         occlusionEnabled = other.occlusionEnabled;
         occlusionStrength = other.occlusionStrength;
@@ -809,6 +826,7 @@ public final class DistanceConfig {
                 attenuationFactor = other.attenuationFactor;
                 minVolumeFraction = other.minVolumeFraction;
                 openalReferenceRatio = other.openalReferenceRatio;
+                reachRatio = other.reachRatio;
                 whisperMultiplier = other.whisperMultiplier;
             }
             case WALLS -> {
@@ -898,8 +916,8 @@ public final class DistanceConfig {
             hudCorner = HudCorner.TOP_RIGHT;
         }
 
-        LOGGER.info("Configuration loaded: model={}, rolloff={}, floor={}, reference={}, whisper={}, walls={} ({})",
-                model.getId(), attenuationFactor, minVolumeFraction, openalReferenceRatio, whisperMultiplier,
+        LOGGER.info("Configuration loaded: model={}, rolloff={}, floor={}, reference={}, reach={}, whisper={}, walls={} ({})",
+                model.getId(), attenuationFactor, minVolumeFraction, openalReferenceRatio, reachRatio, whisperMultiplier,
                 occlusionEnabled, occlusionStrength);
 
         int version = (int) parseDouble(props, "config_version", 1);
@@ -1019,6 +1037,9 @@ public final class DistanceConfig {
                 .comment("Share of the range heard at full volume, 0.05 - 1. 0.5: the first half of the range. Default 0.5.",
                         "Доля дальности, где слышно в полную громкость, 0.05 - 1. 0.5 - первая половина дальности. По умолчанию 0.5.")
                 .value(prefix + "openal_reference_ratio", openalReferenceRatio)
+                .comment("Share of the range where the curve ends, 0.1 - 1. 0.5: voices are at the edge volume from half the range on. Default 1.0.",
+                        "Доля дальности, где кривая заканчивается, 0.1 - 1. 0.5: с половины дальности голос на громкости края. По умолчанию 1.0.")
+                .value(prefix + "reach_ratio", reachRatio)
                 .comment("Volume at the edge of the range, 0 - 0.5. 0.1 = 10%, 0 = silence. Default 0.",
                         "Громкость на краю слышимости, 0 - 0.5. 0.1 = 10%, 0 = тишина. По умолчанию 0.")
                 .value(prefix + "min_volume_fraction", minVolumeFraction)
@@ -1117,6 +1138,7 @@ public final class DistanceConfig {
         props.setProperty(prefix + "attenuation_factor", format(attenuationFactor));
         props.setProperty(prefix + "min_volume_fraction", format(minVolumeFraction));
         props.setProperty(prefix + "openal_reference_ratio", format(openalReferenceRatio));
+        props.setProperty(prefix + "reach_ratio", format(reachRatio));
         props.setProperty(prefix + "whisper_multiplier", format(whisperMultiplier));
         props.setProperty(prefix + "occlusion_enabled", String.valueOf(occlusionEnabled));
         props.setProperty(prefix + "occlusion_strength", format(occlusionStrength));
@@ -1148,6 +1170,7 @@ public final class DistanceConfig {
         attenuationFactor = clamp(parseDouble(props, prefix + "attenuation_factor", DEFAULT_ATTENUATION_FACTOR), ROLLOFF_MIN, ROLLOFF_MAX);
         minVolumeFraction = clamp(parseDouble(props, prefix + "min_volume_fraction", DEFAULT_MIN_VOLUME_FRACTION), MIN_VOLUME_MIN, MIN_VOLUME_MAX);
         openalReferenceRatio = clamp(parseDouble(props, prefix + "openal_reference_ratio", DEFAULT_OPENAL_REFERENCE_RATIO), REFERENCE_MIN, REFERENCE_MAX);
+        reachRatio = clamp(parseDouble(props, prefix + "reach_ratio", DEFAULT_REACH_RATIO), REACH_MIN, REACH_MAX);
         whisperMultiplier = clamp(parseDouble(props, prefix + "whisper_multiplier", DEFAULT_WHISPER_MULTIPLIER), WHISPER_MIN, WHISPER_MAX);
         occlusionEnabled = parseBoolean(props, prefix + "occlusion_enabled", DEFAULT_OCCLUSION_ENABLED);
         occlusionStrength = clamp(parseDouble(props, prefix + "occlusion_strength", DEFAULT_OCCLUSION_STRENGTH), STRENGTH_MIN, STRENGTH_MAX);

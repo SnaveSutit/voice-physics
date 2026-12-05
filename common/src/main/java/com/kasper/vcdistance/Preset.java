@@ -101,6 +101,7 @@ public enum Preset {
         config.setAttenuationFactor(rolloff);
         config.setMinVolumeFraction(minVolume);
         config.setOpenalReferenceRatio(referenceFor(range));
+        config.setReachRatio(DistanceConfig.DEFAULT_REACH_RATIO);
         config.setWhisperMultiplier(whisper);
         if (walls) {
             config.setOcclusionEnabled(occlusion);
@@ -114,6 +115,7 @@ public enum Preset {
                 && near(config.getAttenuationFactor(), rolloff)
                 && near(config.getMinVolumeFraction(), minVolume)
                 && near(config.getOpenalReferenceRatio(), referenceFor(range))
+                && near(config.getReachRatio(), DistanceConfig.DEFAULT_REACH_RATIO)
                 && near(config.getWhisperMultiplier(), whisper);
     }
 
@@ -126,6 +128,7 @@ public enum Preset {
                 || !near(config.getAttenuationFactor(), rolloff)
                 || !near(config.getMinVolumeFraction(), minVolume)
                 || !near(config.getOpenalReferenceRatio(), referenceFor(range))
+                || !near(config.getReachRatio(), DistanceConfig.DEFAULT_REACH_RATIO)
                 || !near(config.getWhisperMultiplier(), whisper)
                 || config.isOcclusionEnabled() != occlusion) {
             return false;

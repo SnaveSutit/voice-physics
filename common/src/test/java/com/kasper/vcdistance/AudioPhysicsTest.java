@@ -15,7 +15,7 @@ public class AudioPhysicsTest {
     @EnumSource(AttenuationModel.class)
     @DisplayName("Gain should be exactly 1.0 at distance 0 for all models")
     void testGainAtZeroDistance(AttenuationModel model) {
-        double gain = AudioPhysics.calculateGain(0.0, model, 1.0, 0.0, 0.5);
+        double gain = AudioPhysics.calculateGain(0.0, model, 1.0, 0.0, 0.5, 1.0);
         assertEquals(1.0, gain, EPSILON, "Volume at 0 distance must be 1.0 for " + model);
     }
 
@@ -25,7 +25,7 @@ public class AudioPhysicsTest {
     void testGainWithinReferenceDistance(AttenuationModel model) {
         double refRatio = 0.6;
         for (double d = 0.0; d <= refRatio; d += 0.1) {
-            double gain = AudioPhysics.calculateGain(d, model, 1.0, 0.0, refRatio);
+            double gain = AudioPhysics.calculateGain(d, model, 1.0, 0.0, refRatio, 1.0);
             assertEquals(1.0, gain, EPSILON, "Volume inside reference zone (" + d + " <= " + refRatio + ") must be 1.0 for " + model);
         }
     }
@@ -38,11 +38,11 @@ public class AudioPhysicsTest {
         double minVol = 0.0;
 
         // At halfway between refRatio (0.5) and max (1.0), dist is 0.75 -> excess = 0.25, remaining = 0.5 -> 50% falloff
-        double gain = AudioPhysics.calculateGain(0.75, AttenuationModel.LINEAR, rolloff, minVol, refRatio);
+        double gain = AudioPhysics.calculateGain(0.75, AttenuationModel.LINEAR, rolloff, minVol, refRatio, 1.0);
         assertEquals(0.5, gain, EPSILON, "Linear gain at 75% distance should be 0.5");
 
         // At max distance (1.0), linear gain should reach 0.0
-        double gainMax = AudioPhysics.calculateGain(1.0, AttenuationModel.LINEAR, rolloff, minVol, refRatio);
+        double gainMax = AudioPhysics.calculateGain(1.0, AttenuationModel.LINEAR, rolloff, minVol, refRatio, 1.0);
         assertEquals(0.0, gainMax, EPSILON, "Linear gain at 100% distance should be 0.0");
     }
 
@@ -52,9 +52,9 @@ public class AudioPhysicsTest {
         double refRatio = 0.5;
 
         // Before the fade (x < 0.75): gain = ref / (ref + rolloff * (d - ref)); at d = 0.75: 0.5 / 0.75
-        assertEquals(2.0 / 3.0, AudioPhysics.calculateGain(0.75, AttenuationModel.REALISTIC_INVERSE, 1.0, 0.0, refRatio), EPSILON);
+        assertEquals(2.0 / 3.0, AudioPhysics.calculateGain(0.75, AttenuationModel.REALISTIC_INVERSE, 1.0, 0.0, refRatio, 1.0), EPSILON);
         // Reaches silence at the edge instead of stopping at 50%
-        assertEquals(0.0, AudioPhysics.calculateGain(1.0, AttenuationModel.REALISTIC_INVERSE, 1.0, 0.0, refRatio), EPSILON);
+        assertEquals(0.0, AudioPhysics.calculateGain(1.0, AttenuationModel.REALISTIC_INVERSE, 1.0, 0.0, refRatio, 1.0), EPSILON);
 
         assertStrictlyDecreasing(AttenuationModel.REALISTIC_INVERSE, refRatio);
     }
@@ -65,12 +65,12 @@ public class AudioPhysicsTest {
         double refRatio = 0.5;
         AttenuationModel model = AttenuationModel.EXPONENTIAL;
 
-        assertEquals(0.0, AudioPhysics.calculateGain(1.0, model, 1.0, 0.0, refRatio), EPSILON);
+        assertEquals(0.0, AudioPhysics.calculateGain(1.0, model, 1.0, 0.0, refRatio, 1.0), EPSILON);
 
         // A quarter of the way through the fade it is far below the other curves (not 1/r in disguise)
-        double exp = AudioPhysics.calculateGain(0.625, model, 1.0, 0.0, refRatio);
-        double inverse = AudioPhysics.calculateGain(0.625, AttenuationModel.REALISTIC_INVERSE, 1.0, 0.0, refRatio);
-        double linear = AudioPhysics.calculateGain(0.625, AttenuationModel.LINEAR, 1.0, 0.0, refRatio);
+        double exp = AudioPhysics.calculateGain(0.625, model, 1.0, 0.0, refRatio, 1.0);
+        double inverse = AudioPhysics.calculateGain(0.625, AttenuationModel.REALISTIC_INVERSE, 1.0, 0.0, refRatio, 1.0);
+        double linear = AudioPhysics.calculateGain(0.625, AttenuationModel.LINEAR, 1.0, 0.0, refRatio, 1.0);
         assertTrue(exp < 0.35, "exponential at a quarter of the fade: " + exp);
         assertTrue(exp < inverse && exp < linear, "exponential must be the steepest curve");
 
@@ -87,9 +87,9 @@ public class AudioPhysicsTest {
     @DisplayName("Every curve starts at full volume at the zone edge and ends silent at the range edge")
     void testCurveEnds(AttenuationModel model) {
         for (double refRatio : new double[]{0.05, 0.3, 0.5, 0.9}) {
-            assertEquals(1.0, AudioPhysics.calculateGain(refRatio, model, 1.0, 0.0, refRatio), EPSILON, model + " at the zone edge");
-            assertEquals(1.0, AudioPhysics.calculateGain(refRatio + 1e-9, model, 1.0, 0.0, refRatio), 1e-4, model + " just past the zone");
-            assertEquals(0.0, AudioPhysics.calculateGain(1.0, model, 1.0, 0.0, refRatio), EPSILON, model + " at the range edge");
+            assertEquals(1.0, AudioPhysics.calculateGain(refRatio, model, 1.0, 0.0, refRatio, 1.0), EPSILON, model + " at the zone edge");
+            assertEquals(1.0, AudioPhysics.calculateGain(refRatio + 1e-9, model, 1.0, 0.0, refRatio, 1.0), 1e-4, model + " just past the zone");
+            assertEquals(0.0, AudioPhysics.calculateGain(1.0, model, 1.0, 0.0, refRatio, 1.0), EPSILON, model + " at the range edge");
         }
     }
 
@@ -97,15 +97,15 @@ public class AudioPhysicsTest {
     @EnumSource(AttenuationModel.class)
     @DisplayName("Whispers (falloff above 100%) fade faster and are silent before the edge")
     void testWhisperFalloff(AttenuationModel model) {
-        double normal = AudioPhysics.calculateGain(0.7, model, 1.0, 0.0, 0.5);
-        double whisper = AudioPhysics.calculateGain(0.7, model, 2.0, 0.0, 0.5);
+        double normal = AudioPhysics.calculateGain(0.7, model, 1.0, 0.0, 0.5, 1.0);
+        double whisper = AudioPhysics.calculateGain(0.7, model, 2.0, 0.0, 0.5, 1.0);
         assertTrue(whisper < normal, model + ": whisper " + whisper + " vs " + normal);
     }
 
     private static void assertStrictlyDecreasing(AttenuationModel model, double refRatio) {
         double prev = 1.0;
         for (double d = refRatio + 0.05; d <= 1.0 + 1e-9; d += 0.05) {
-            double current = AudioPhysics.calculateGain(d, model, 1.0, 0.0, refRatio);
+            double current = AudioPhysics.calculateGain(d, model, 1.0, 0.0, refRatio, 1.0);
             assertTrue(current < prev, model + ": gain at " + d + " (" + current + ") should be less than " + prev);
             prev = current;
         }
@@ -116,12 +116,12 @@ public class AudioPhysicsTest {
     @DisplayName("The curve is fitted to the edge volume: it ends there exactly, without a flat part")
     void testEdgeVolumeReshapesCurve(AttenuationModel model) {
         double minVol = 0.35;
-        assertEquals(minVol, AudioPhysics.calculateGain(1.0, model, 1.0, minVol, 0.2), EPSILON, "edge for " + model);
+        assertEquals(minVol, AudioPhysics.calculateGain(1.0, model, 1.0, minVol, 0.2, 1.0), EPSILON, "edge for " + model);
         double prev = 1.0;
         for (int i = 0; i <= 100; i++) {
             double d = i / 100.0;
-            double gain = AudioPhysics.calculateGain(d, model, 1.0, minVol, 0.2);
-            double plain = AudioPhysics.calculateGain(d, model, 1.0, 0.0, 0.2);
+            double gain = AudioPhysics.calculateGain(d, model, 1.0, minVol, 0.2, 1.0);
+            double plain = AudioPhysics.calculateGain(d, model, 1.0, 0.0, 0.2, 1.0);
             assertEquals(minVol + (1.0 - minVol) * plain, gain, EPSILON, model + " at " + d);
             assertTrue(gain >= minVol - EPSILON && gain <= prev + EPSILON, model + " at " + d);
             if (d > 0.2 && d < 1.0) {
@@ -135,7 +135,7 @@ public class AudioPhysicsTest {
     @EnumSource(AttenuationModel.class)
     @DisplayName("Zero rolloff keeps volume constant at 1.0")
     void testZeroRolloffConstantVolume(AttenuationModel model) {
-        double gain = AudioPhysics.calculateGain(1.0, model, 0.0, 0.0, 0.5);
+        double gain = AudioPhysics.calculateGain(1.0, model, 0.0, 0.0, 0.5, 1.0);
         assertEquals(1.0, gain, EPSILON, "Zero rolloff must maintain 1.0 gain at maximum distance for " + model);
     }
 
@@ -175,8 +175,8 @@ public class AudioPhysicsTest {
         assertEquals(7.0, Preset.ATMOSPHERIC.referenceFor(48) * 48, EPSILON);
         assertEquals(0.30, Preset.ATMOSPHERIC.referenceFor(16), EPSILON);
         // Loudness at a given distance in blocks does not depend on the range (1/r in blocks)
-        double at12of48 = AudioPhysics.calculateGain(12.0 / 48, AttenuationModel.REALISTIC_INVERSE, 0.7, 0.0, Preset.REALISTIC.referenceFor(48));
-        double at12of96 = AudioPhysics.calculateGain(12.0 / 96, AttenuationModel.REALISTIC_INVERSE, 0.7, 0.0, Preset.REALISTIC.referenceFor(96));
+        double at12of48 = AudioPhysics.calculateGain(12.0 / 48, AttenuationModel.REALISTIC_INVERSE, 0.7, 0.0, Preset.REALISTIC.referenceFor(48), 1.0);
+        double at12of96 = AudioPhysics.calculateGain(12.0 / 96, AttenuationModel.REALISTIC_INVERSE, 0.7, 0.0, Preset.REALISTIC.referenceFor(96), 1.0);
         assertEquals(at12of48, at12of96, 1e-9);
         // Fitted to one range, the preset no longer matches another
         DistanceConfig config = new DistanceConfig(java.nio.file.Path.of("unused.properties"));
@@ -191,11 +191,11 @@ public class AudioPhysicsTest {
     void partialFalloffReachesTheEdge() {
         for (AttenuationModel model : AttenuationModel.values()) {
             for (double rolloff : new double[]{0.1, 0.35, 0.7}) {
-                assertEquals(0.0, AudioPhysics.calculateGain(1.0, model, rolloff, 0.0, 0.25), EPSILON, model + " " + rolloff);
-                assertEquals(0.2, AudioPhysics.calculateGain(1.0, model, rolloff, 0.2, 0.25), EPSILON, model + " " + rolloff);
+                assertEquals(0.0, AudioPhysics.calculateGain(1.0, model, rolloff, 0.0, 0.25, 1.0), EPSILON, model + " " + rolloff);
+                assertEquals(0.2, AudioPhysics.calculateGain(1.0, model, rolloff, 0.2, 0.25, 1.0), EPSILON, model + " " + rolloff);
                 double prev = 1.0;
                 for (double d = 0.25; d <= 1.0; d += 0.005) {
-                    double g = AudioPhysics.calculateGain(d, model, rolloff, 0.0, 0.25);
+                    double g = AudioPhysics.calculateGain(d, model, rolloff, 0.0, 0.25, 1.0);
                     assertTrue(g <= prev + EPSILON, model + " " + rolloff + " rises at " + d);
                     assertTrue(prev - g < 0.05, model + " " + rolloff + " jumps at " + d);
                     prev = g;
@@ -203,7 +203,18 @@ public class AudioPhysicsTest {
             }
         }
         // Simple Voice Chat's own curve stays exactly as it is
-        assertEquals(0.5, AudioPhysics.calculateGain(0.75, AttenuationModel.LINEAR, 1.0, 0.0, 0.5), EPSILON);
-        assertEquals(0.125, AudioPhysics.calculateGain(0.9375, AttenuationModel.LINEAR, 1.0, 0.0, 0.5), EPSILON);
+        assertEquals(0.5, AudioPhysics.calculateGain(0.75, AttenuationModel.LINEAR, 1.0, 0.0, 0.5, 1.0), EPSILON);
+        assertEquals(0.125, AudioPhysics.calculateGain(0.9375, AttenuationModel.LINEAR, 1.0, 0.0, 0.5, 1.0), EPSILON);
+    }
+
+    @ParameterizedTest
+    @EnumSource(AttenuationModel.class)
+    @DisplayName("A shorter reach squeezes the curve: edge volume from the reach on, same shape before it")
+    void reachSqueezesCurve(AttenuationModel model) {
+        assertEquals(0.2, AudioPhysics.calculateGain(0.5, model, 1.0, 0.2, 0.5, 0.5), EPSILON, model + " at the reach");
+        assertEquals(0.2, AudioPhysics.calculateGain(1.0, model, 1.0, 0.2, 0.5, 0.5), EPSILON, model + " past the reach");
+        assertEquals(1.0, AudioPhysics.calculateGain(0.25, model, 1.0, 0.0, 0.5, 0.5), EPSILON, model + " in the full-volume zone");
+        double full = AudioPhysics.calculateGain(0.75, model, 1.0, 0.0, 0.5, 1.0);
+        assertEquals(full, AudioPhysics.calculateGain(0.375, model, 1.0, 0.0, 0.5, 0.5), EPSILON, model + " same shape, half the distance");
     }
 }

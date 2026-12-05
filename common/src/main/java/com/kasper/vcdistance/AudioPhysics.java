@@ -33,10 +33,13 @@ public final class AudioPhysics {
      *                     (whispers) = steeper, reaching silence before the edge
      * @param minVol       edge volume: the curve is scaled to run from 1 down to it
      * @param refRatio     fraction of the range heard at full volume
+     * @param reachRatio   fraction of the range where the curve ends; the voice stays at {@code minVol} past it
      * @return gain between {@code minVol} and 1
      */
     public static double calculateGain(double distFraction, AttenuationModel model,
-                                       double rolloff, double minVol, double refRatio) {
+                                       double rolloff, double minVol, double refRatio, double reachRatio) {
+        // The curve is squeezed into the first part of the range; past it the edge volume stays
+        distFraction = Math.min(1.0, distFraction / Math.max(0.001, reachRatio));
         double gain;
         if (distFraction <= refRatio) {
             gain = 1.0;

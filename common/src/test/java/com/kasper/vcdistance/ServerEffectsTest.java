@@ -261,7 +261,7 @@ public class ServerEffectsTest {
         // A steeper curve takes the difference off past the full-volume part, and nothing inside it
         p.setModel(AttenuationModel.EXPONENTIAL);
         assertEquals(0.0, ServerEffects.curveLossDb(settings, 10, 48, false), 1e-9);
-        double want = AudioPhysics.calculateGain(36.0 / 48, AttenuationModel.EXPONENTIAL, 1.0, 0.0, 0.5);
+        double want = AudioPhysics.calculateGain(36.0 / 48, AttenuationModel.EXPONENTIAL, 1.0, 0.0, 0.5, 1.0);
         assertEquals(-20 * Math.log10(want / 0.5), ServerEffects.curveLossDb(settings, 36, 48, false), 1e-6);
         // A whisper falls off faster
         assertTrue(ServerEffects.curveLossDb(settings, 36, 48, true) >= ServerEffects.curveLossDb(settings, 36, 48, false));
